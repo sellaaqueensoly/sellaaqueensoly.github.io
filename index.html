@@ -3,14 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soly</title>
-<meta name="description" content="Soly Books makes personalised gift books: your names, your words and your photos, drawn for you and printed on paper.">
-<link rel="stylesheet" href="styles.css">
+<title>Soly | Painted gift books made for you</title>
+<meta name="description" content="Soly makes painted gift books with your names and your words. Choose a book, personalise it, preview it, and order on Telegram.">
+<style>
+:root{--rose:#e8456b;--rose2:#c92f57;--plum:#5b2a86;--gold:#f5b942;--ink:#2b1b3a;--cv:#e8456b;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#ffe3ec 0,#ffeede 30%,#efe4ff 60%,#dff5ee 100%);line-height:1.5;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.promo{background:linear-gradient(90deg,var(--plum),var(--rose));color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px 12px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,243,247,.94);backdrop-filter:blur(8px);border-bottom:2px solid #ffc9d8}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:800;font-size:26px;letter-spacing:.5px;color:var(--rose2);text-decoration:none}
+.logo span{color:var(--gold)}
+nav.menu{display:flex;gap:18px;font-weight:600;font-size:14px}
+nav.menu a{text-decoration:none;color:var(--plum);white-space:nowrap}
+@media(max-width:560px){nav.menu a:nth-child(n+2){display:none}nav.menu a:first-child{background:var(--rose);color:#fff;padding:7px 16px;border-radius:999px}}
+.cta{display:inline-block;background:linear-gradient(180deg,var(--rose),var(--rose2));color:#fff;font-weight:700;font-size:16px;padding:13px 26px;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px rgba(201,47,87,.35)}
+.cta.alt{background:#fff;color:var(--rose2);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.hero{text-align:center;padding:30px 0 10px}
+.hero h1{font-size:clamp(30px,8vw,52px);line-height:1.1;color:var(--plum);margin-bottom:10px}
+.hero p.sub{max-width:560px;margin:0 auto 18px;font-size:17px}
+.hero small{display:block;margin-top:10px;font-size:13px;color:#6b4a7f}
+.shelf{display:flex;justify-content:center;align-items:flex-end;gap:10px;padding:26px 8px 8px}
+.shelf .bkw{flex:1;max-width:210px}
+.shelf .bkw:nth-child(2){max-width:250px;transform:translateY(-8px)}
+.shelf .bkw:nth-child(1){transform:rotate(-4deg)}
+.shelf .bkw:nth-child(3){transform:rotate(4deg)}
+/* book mockup */
+.bk{position:relative;aspect-ratio:2/3;border-radius:4px 12px 12px 4px;overflow:hidden;box-shadow:0 14px 28px rgba(60,20,80,.35),inset -3px 0 0 rgba(255,255,255,.35)}
+.bk img{width:100%;height:100%;object-fit:cover}
+.bk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9%;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(255,255,255,.18) 55%,rgba(0,0,0,0));z-index:2}
+.bk .rib{position:absolute;left:0;right:0;bottom:0;padding:22px 10% 9% 14%;text-align:center;color:#fff;background:linear-gradient(0deg,var(--cvd,rgba(150,20,60,.92)) 25%,transparent);z-index:1}
+.bk .rib b{display:block;font-size:clamp(13px,3.6vw,19px);line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.bk .rib i{display:block;font-style:normal;font-size:clamp(10px,2.6vw,13px);opacity:.95;margin-top:2px}
+.bk .sg{position:absolute;right:8%;top:3%;z-index:1;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.stats{background:linear-gradient(90deg,#ff7a95,#f5b942);color:#fff;margin-top:30px}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding-top:20px;padding-bottom:20px;gap:8px}
+.stats b{display:block;font-size:clamp(22px,6vw,34px)}
+.stats span{font-size:13px;font-weight:600}
+section{padding:42px 0}
+h2.h{text-align:center;font-size:clamp(24px,6vw,34px);color:var(--plum);margin-bottom:6px}
+p.lead{text-align:center;max-width:620px;margin:0 auto 24px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{border-radius:var(--r);padding:20px;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.step:nth-child(1){background:linear-gradient(135deg,#ff6f91,#ff9671)}
+.step:nth-child(2){background:linear-gradient(135deg,#a770ef,#6a5af9)}
+.step:nth-child(3){background:linear-gradient(135deg,#00b8a9,#4ecdc4)}
+.step:nth-child(4){background:linear-gradient(135deg,#f5b942,#f08a24)}
+.step em{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);font-weight:800;margin-bottom:8px}
+.step h3{font-size:19px;margin-bottom:4px}
+.chips{display:flex;gap:8px;padding:4px 2px 14px;justify-content:center;flex-wrap:wrap}
+.chip{background:#fff;color:var(--plum);border:2px solid #d9c3f3;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+.chip.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:linear-gradient(180deg,#fff0f5,#fff7e6);border:2px solid #ffd0dc;border-radius:var(--r);padding:12px;text-align:center;box-shadow:0 6px 14px rgba(120,40,90,.12)}
+.card .bk{margin:0 auto 10px;max-width:190px}
+.card h3{font-size:15px;line-height:1.25;min-height:38px}
+.card .pr{color:var(--rose2);font-weight:800;margin:4px 0 8px}
+.card .cta{font-size:14px;padding:9px 14px;width:100%}
+.look{background:linear-gradient(180deg,#f3e6ff,#ffe9d6);border-radius:28px;padding:22px 14px}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.pg{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;box-shadow:0 8px 18px rgba(60,20,80,.28);border:4px solid #fff}
+.pg img{width:100%;height:100%;object-fit:cover}
+.pg .t,.pg .b{position:absolute;left:0;right:0;padding:12px 8px;text-align:center;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.pg .t{top:0;font-size:14px;background:linear-gradient(180deg,rgba(40,10,60,.65),transparent)}
+.pg .b{bottom:0;font-size:12px;padding-top:26px;background:linear-gradient(0deg,rgba(40,10,60,.72),transparent)}
+.bigbk{max-width:240px;margin:6px auto 4px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.why div{background:#fff8;border:2px dashed #e8456b66;border-radius:var(--r);padding:20px}
+.why h3{color:var(--rose2);margin-bottom:4px}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.price div{border-radius:var(--r);padding:16px 6px;color:#fff;font-weight:700}
+.price div:nth-child(1){background:linear-gradient(135deg,#ff6f91,#ff9671)}
+.price div:nth-child(2){background:linear-gradient(135deg,#a770ef,#6a5af9)}
+.price div:nth-child(3){background:linear-gradient(135deg,#00b8a9,#4ecdc4)}
+.price b{display:block;font-size:clamp(20px,6vw,30px)}
+details{background:#fff9;border:2px solid #e3d0f7;border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;color:var(--plum)}
+details p{margin-top:8px}
+footer{text-align:center;padding:26px 18px 10px;font-size:14px;color:#5b2a86}
+.coupon{max-width:560px;margin:10px auto 36px;position:relative;border-radius:18px;background:linear-gradient(135deg,#f5b942,#ff7a95);color:#fff;padding:22px 22px 22px 34px;display:flex;gap:16px;align-items:center;border:3px dashed #fff;box-shadow:0 10px 24px rgba(200,80,60,.35)}
+.coupon::before,.coupon::after{content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:#f0e4f8}
+.coupon::before{top:-14px}.coupon::after{bottom:-14px}
+.coupon .bk{width:100%}
+.coupon h3{font-size:20px}
+.coupon .cta{margin-top:8px;font-size:14px;padding:9px 18px;background:#fff;color:var(--rose2)}
+/* order wizard */
+#order{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#ffe3ec,#efe4ff);overflow:auto;display:none}
+#order.open{display:block}
+.ohead{position:sticky;top:0;background:linear-gradient(90deg,var(--plum),var(--rose));color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.ohead button{background:#fff3;color:#fff;border-radius:999px;padding:6px 14px;font-weight:700}
+.prog{display:flex;gap:4px;padding:10px 16px 0}
+.prog i{flex:1;height:6px;border-radius:3px;background:#d9c3f3}
+.prog i.on{background:var(--rose)}
+.obody{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+.obody h2{color:var(--plum);margin-bottom:4px}
+.obody label{display:block;font-weight:700;margin:14px 0 4px;font-size:14px}
+.obody input,.obody select,.obody textarea{width:100%;border:2px solid #d9c3f3;border-radius:12px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}
+.obody textarea{min-height:70px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opt{border:3px solid #d9c3f3;background:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:700;color:var(--ink)}
+.opt.on{border-color:var(--rose);background:#fff0f4}
+.opt small{display:block;font-weight:600;color:var(--rose2)}
+.bkpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bkpick .opt{padding:5px;font-size:11px}
+.bkpick img{border-radius:6px;margin-bottom:3px;aspect-ratio:2/3;object-fit:cover;width:100%}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d9c3f3}
+.sw button.on{box-shadow:0 0 0 3px var(--plum)}
+.nav2{display:flex;gap:10px;margin-top:22px}
+.nav2 button{flex:1;padding:14px;border-radius:999px;font-weight:800;font-size:16px}
+.nav2 .bk2{background:#fff;color:var(--plum);border:2px solid #d9c3f3}
+.nav2 .nx{background:linear-gradient(180deg,var(--rose),var(--rose2));color:#fff}
+.note{background:#fff8d8;border:2px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:14px}
+.sum{background:#fff;border-radius:14px;padding:14px;border:2px solid #d9c3f3;margin-top:12px}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.sum .tot{border-top:2px dashed #d9c3f3;margin-top:6px;padding-top:8px;font-weight:800;font-size:19px;color:var(--rose2)}
+.done{display:none;background:#e5fbef;border:2px solid #2bb673;border-radius:12px;padding:12px;margin-top:14px}
+.err{color:#b00020;font-size:13px;margin-top:6px;display:none}
+</style>
 </head>
 <body>
-<main dir="ltr" lang="en" class="file-card" data-width="fluid"><img class="sb-hero" src="cover.jpg" alt="Soly book cover illustration"><header class="file-header"><h1 class="file-title"><span class="sb-title">Soly <svg class="sb-gift" viewBox="0 0 64 64" role="img" aria-label="Gift box"><path d="M32 24c-4-12-18-14-18-5 0 6 9 7 18 5zM32 24c4-12 18-14 18-5 0 6-9 7-18 5z" fill="#C8102E" stroke="#B8892F" stroke-width="2.5" stroke-linejoin="round"></path><rect x="8" y="24" width="48" height="12" rx="3" fill="#D9263F" stroke="#B8892F" stroke-width="2.5"></rect><rect x="12" y="36" width="40" height="22" rx="3" fill="#C8102E" stroke="#B8892F" stroke-width="2.5"></rect><rect x="28" y="24" width="8" height="34" fill="#E3B84F" stroke="#B8892F" stroke-width="1.5"></rect><circle cx="32" cy="24" r="4" fill="#E3B84F" stroke="#B8892F" stroke-width="2"></circle></svg></span></h1><p class="file-intro">Printed gift books made just for you: your names, your words and your photos. See every book below.</p></header><div class="sb-show"><p class="sb-show-h">Your story, printed as a real book</p><div class="sb-duo"><div class="sb-duo-a"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-coup-cover.jpg" alt="Happy Valentine's Day: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Happy Valentine's Day</span><span class="sb-ribbon-s">You stole my heart</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-duo-b"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-rs-home.jpg" alt="Happy Anniversary: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Happy Anniversary</span><span class="sb-ribbon-s">You mean the world to me</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div></div></div><section class="file-group" aria-labelledby="sec1"><hgroup class="file-group-head"><p class="file-group-label">Perfect for any occasion</p><h2 id="sec1" class="file-group-heading">Pick a cover you love</h2></hgroup><div class="sb-grid"><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-rs-home.jpg" alt="Happy Anniversary: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Happy Anniversary</span><span class="sb-ribbon-s">You mean the world to me</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-coup-cover.jpg" alt="Happy Valentine's Day: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Happy Valentine's Day</span><span class="sb-ribbon-s">You stole my heart</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-rs-laugh.jpg" alt="Why I Love You: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Why I Love You</span><span class="sb-ribbon-s">Every little reason</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-rs-flower.jpg" alt="Just Because: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Just Because</span><span class="sb-ribbon-s">No reason needed</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-rs-cover.jpg" alt="My Reasons Why: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">My Reasons Why</span><span class="sb-ribbon-s">Ten, fifty or a hundred</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-act-sea.jpg" alt="Our Love Knows No Distance: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Our Love Knows No Distance</span><span class="sb-ribbon-s">Close in heart, always</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-quiz-cover.jpg" alt="You're Out of This World: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">You're Out of This World</span><span class="sb-ribbon-s">All the reasons I love you</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-act-cover.jpg" alt="Happy Birthday: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Happy Birthday</span><span class="sb-ribbon-s">Here is to you</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-act-date.jpg" alt="Why I Fell in Love With You: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Why I Fell in Love With You</span><span class="sb-ribbon-s">Our story, one reason at a time</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-coup-movie.jpg" alt="50 Reasons Why: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">50 Reasons Why</span><span class="sb-ribbon-s">Our anniversary story</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="art-cover.jpg" alt="Best Friends Forever: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Best Friends Forever</span><span class="sb-ribbon-s">Our school days</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-dad-cover.jpg" alt="Best Dad in the World: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Best Dad in the World</span><span class="sb-ribbon-s">Thank you, Dad</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div><div class="sb-grid-i"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-dc-cover.jpg" alt="World's Greatest Dad: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">World's Greatest Dad</span><span class="sb-ribbon-s">Coupons just for you</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div></div></div></section><section class="file-group" aria-labelledby="sec3"><hgroup class="file-group-head"><p class="file-group-label">Our books</p><h2 id="sec3" class="file-group-heading">Every book, page by page</h2></hgroup><p class="file-p">Each book is printed for you, with your names, your words and your photos. Scroll down to see each book with its cover and its open pages.</p><div class="file-rows"><div class="file-row"><span class="file-row-slot is-number">1</span><div class="file-row-body"><div class="file-row-main"><span class="file-strong">Best Friends Forever: Our School Memories</span><span class="file-row-detail">For school friends, one memory on every page</span></div></div></div><div class="file-row"><span class="file-row-slot is-number">2</span><div class="file-row-body"><div class="file-row-main"><span class="file-strong">Best Dad In The World</span><span class="file-row-detail">A thank-you book for Dad</span></div></div></div><div class="file-row"><span class="file-row-slot is-number">3</span><div class="file-row-body"><div class="file-row-main"><span class="file-strong">10 / 50 / 100 Reasons I Love You</span><span class="file-row-detail">One reason on every page</span></div></div></div><div class="file-row"><span class="file-row-slot is-number">4</span><div class="file-row-body"><div class="file-row-main"><span class="file-strong">The Big Activity Book For Couples</span><span class="file-row-detail">Games and plans to do together</span></div></div></div><div class="file-row"><span class="file-row-slot is-number">5</span><div class="file-row-body"><div class="file-row-main"><span class="file-strong">The Quiz Book For Couples</span><span class="file-row-detail">How well do you know me?</span></div></div></div><div class="file-row"><span class="file-row-slot is-number">6</span><div class="file-row-body"><div class="file-row-main"><span class="file-strong">Romantic Coupon Book: 20 Coupons to Make You Smile</span><span class="file-row-detail">20 coupons to give and tear out</span></div></div></div><div class="file-row"><span class="file-row-slot is-number">7</span><div class="file-row-body"><div class="file-row-main"><span class="file-strong">World's Greatest Dad Coupon Book</span><span class="file-row-detail">Coupons for Dad, from a child or from an adult</span></div></div></div></div></section><section class="file-group" aria-labelledby="sec4"><hgroup class="file-group-head"><p class="file-group-label">Book 1</p><h2 id="sec4" class="file-group-heading">Best Friends Forever: Our School Memories</h2></hgroup><div class="sb-book"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="art-cover.jpg" alt="Best Friends Forever: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Best Friends Forever</span><span class="sb-ribbon-s">Our school days</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div><p class="sb-big">A book of the days you shared at school: sitting next to each other, sharing lunch, fighting and making up, and always standing by each other.</p><p class="sb-h">Open the book: sample pages</p><div class="sb-spreads"><figure class="pg"><img loading="lazy" decoding="async" src="art-class.jpg" alt="In class together"><figcaption class="pg-top">In class together</figcaption><div class="pg-bot">Side by side, three years</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="art-lunch.jpg" alt="Lunch break"><figcaption class="pg-top">Lunch break</figcaption><div class="pg-bot">Half yours, half mine</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="art-uniform.jpg" alt="Same uniform, same us"><figcaption class="pg-top">Same uniform, same us</figcaption><div class="pg-bot">Everyone thought we were sisters</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="art-argue.jpg" alt="Our big argument"><figcaption class="pg-top">Our big argument</figcaption><div class="pg-bot">Two days felt like two years</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="art-defend.jpg" alt="We stood up for each other"><figcaption class="pg-top">We stood up for each other</figcaption><div class="pg-bot">Nobody can bother us now</div></figure></div><p class="sb-note">These are finished samples. Everything in the drawing and the words can be changed.</p><p class="sb-h">What you can change</p><ul class="sb-change"><li><strong>The drawing:</strong> the two characters are painted for you, made to look like you (hijab or hair, skin, clothes).</li><li><strong>The names:</strong> your names on the cover and on every page.</li><li><strong>The words:</strong> every sentence on the pages is yours. The text above is only an example.</li><li><strong>The cover:</strong> choose the occasion title and the colour.</li></ul></div></section><section class="file-group" aria-labelledby="sec5"><hgroup class="file-group-head"><p class="file-group-label">Book 2</p><h2 id="sec5" class="file-group-heading">Best Dad In The World</h2></hgroup><div class="sb-book"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-dad-cover.jpg" alt="Best Dad in the World: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Best Dad in the World</span><span class="sb-ribbon-s">Thank you, Dad</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div><p class="sb-big">A short book that tells Dad what he means to you. Each page has a photo of you two and a few warm lines about him.</p><p class="sb-h">Open the book: sample pages</p><div class="sb-spreads"><figure class="pg"><img loading="lazy" decoding="async" src="p-dad-fix.jpg" alt="He fixes everything"><figcaption class="pg-top">He fixes everything</figcaption><div class="pg-bot">You fixed everything</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="p-dad-bench.jpg" alt="Our favourite place"><figcaption class="pg-top">Our favourite place</figcaption><div class="pg-bot">Our place, always</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="p-dad-home.jpg" alt="Thank you, Dad"><figcaption class="pg-top">Thank you, Dad</figcaption><div class="pg-bot">Happy Father's Day</div></figure></div><p class="sb-note">These are finished samples. Everything in the drawing and the words can be changed.</p><p class="sb-h">What you can change</p><ul class="sb-change"><li><strong>The drawing:</strong> the two characters are painted for you, made to look like you (hijab or hair, skin, clothes).</li><li><strong>The names:</strong> your names on the cover and on every page.</li><li><strong>The words:</strong> every sentence on the pages is yours. The text above is only an example.</li><li><strong>The cover:</strong> choose the occasion title and the colour.</li></ul></div></section><section class="file-group" aria-labelledby="sec6"><hgroup class="file-group-head"><p class="file-group-label">Book 3</p><h2 id="sec6" class="file-group-heading">10 / 50 / 100 Reasons I Love You</h2></hgroup><div class="sb-book"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-rs-cover.jpg" alt="My Reasons Why: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">My Reasons Why</span><span class="sb-ribbon-s">Ten, fifty or a hundred</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div><p class="sb-big">A book of reasons why you love someone. Choose a short book with 10 reasons, or a bigger one with 50 or 100.</p><p class="sb-h">Open the book: sample pages</p><div class="sb-spreads"><figure class="pg"><img loading="lazy" decoding="async" src="p-rs-laugh.jpg" alt="Reason 1"><figcaption class="pg-top">Reason 1</figcaption><div class="pg-bot">You laugh at my silly jokes</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="p-rs-flower.jpg" alt="Reason 2"><figcaption class="pg-top">Reason 2</figcaption><div class="pg-bot">You remember the small things</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="p-rs-home.jpg" alt="Reason 3"><figcaption class="pg-top">Reason 3</figcaption><div class="pg-bot">Home is wherever you are</div></figure></div><p class="sb-note">These are finished samples. Everything in the drawing and the words can be changed.</p><p class="sb-h">What you can change</p><ul class="sb-change"><li><strong>The drawing:</strong> the two characters are painted for you, made to look like you (hijab or hair, skin, clothes).</li><li><strong>The names:</strong> your names on the cover and on every page.</li><li><strong>The words:</strong> every sentence on the pages is yours. The text above is only an example.</li><li><strong>The cover:</strong> choose the occasion title and the colour.</li></ul></div></section><section class="file-group" aria-labelledby="sec7"><hgroup class="file-group-head"><p class="file-group-label">Book 4</p><h2 id="sec7" class="file-group-heading">The Big Activity Book For Couples</h2></hgroup><div class="sb-book"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-act-cover.jpg" alt="Happy Birthday: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Happy Birthday</span><span class="sb-ribbon-s">Here is to you</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div><p class="sb-big">A fun book to fill in together. It has date plans, lists and little games, all about the two of you.</p><p class="sb-h">Open the book: sample pages</p><div class="sb-spreads"><figure class="pg"><img loading="lazy" decoding="async" src="p-act-date.jpg" alt="Plan our perfect date"><figcaption class="pg-top">Plan our perfect date</figcaption><div class="pg-bot">Where will we go?</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="p-act-sea.jpg" alt="Our bucket list"><figcaption class="pg-top">Our bucket list</figcaption><div class="pg-bot">Things to do together</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="p-act-draw.jpg" alt="Draw each other"><figcaption class="pg-top">Draw each other</figcaption><div class="pg-bot">Two minutes. No cheating.</div></figure></div><p class="sb-note">These are finished samples. Everything in the drawing and the words can be changed.</p><p class="sb-h">What you can change</p><ul class="sb-change"><li><strong>The drawing:</strong> the two characters are painted for you, made to look like you (hijab or hair, skin, clothes).</li><li><strong>The names:</strong> your names on the cover and on every page.</li><li><strong>The words:</strong> every sentence on the pages is yours. The text above is only an example.</li><li><strong>The cover:</strong> choose the occasion title and the colour.</li></ul></div></section><section class="file-group" aria-labelledby="sec8"><hgroup class="file-group-head"><p class="file-group-label">Book 5</p><h2 id="sec8" class="file-group-heading">The Quiz Book For Couples</h2></hgroup><div class="sb-book"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-quiz-cover.jpg" alt="You're Out of This World: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">You're Out of This World</span><span class="sb-ribbon-s">All the reasons I love you</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div><p class="sb-big">A quiz about the two of you. Each page asks a question, with answers to tick and a spot for a photo.</p><p class="sb-h">Open the book: sample pages</p><div class="sb-spreads"><figure class="pg"><img loading="lazy" decoding="async" src="p-quiz-meet.jpg" alt="Where did we first meet?"><figcaption class="pg-top">Where did we first meet?</figcaption><div class="pg-bot">At work, through friends, or family?</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="p-quiz-food.jpg" alt="My favourite food is..."><figcaption class="pg-top">My favourite food is...</figcaption><div class="pg-bot">Koshary, pizza, or your cooking?</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="p-quiz-score.jpg" alt="Your score"><figcaption class="pg-top">Your score</figcaption><div class="pg-bot">The winner picks the next date</div></figure></div><p class="sb-note">These are finished samples. Everything in the drawing and the words can be changed.</p><p class="sb-h">What you can change</p><ul class="sb-change"><li><strong>The drawing:</strong> the two characters are painted for you, made to look like you (hijab or hair, skin, clothes).</li><li><strong>The names:</strong> your names on the cover and on every page.</li><li><strong>The words:</strong> every sentence on the pages is yours. The text above is only an example.</li><li><strong>The cover:</strong> choose the occasion title and the colour.</li></ul></div></section><section class="file-group" aria-labelledby="sec9"><hgroup class="file-group-head"><p class="file-group-label">Book 6</p><h2 id="sec9" class="file-group-heading">Romantic Coupon Book: 20 Coupons to Make You Smile</h2></hgroup><div class="sb-book"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-coup-cover.jpg" alt="Happy Valentine's Day: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">Happy Valentine's Day</span><span class="sb-ribbon-s">You stole my heart</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div><p class="sb-big">A book of 20 coupons. Your partner picks one when they want it, like a dinner, a movie night or a long hug.</p><p class="sb-h">Open the book: sample pages</p><div class="sb-spreads"><figure class="pg"><img loading="lazy" decoding="async" src="p-coup-dinner.jpg" alt="Candlelight dinner"><figcaption class="pg-top">Candlelight dinner</figcaption><div class="pg-bot">Good for one candlelight dinner</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="p-coup-movie.jpg" alt="Movie night"><figcaption class="pg-top">Movie night</figcaption><div class="pg-bot">Good for one movie night</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="p-coup-bed.jpg" alt="Breakfast in bed"><figcaption class="pg-top">Breakfast in bed</figcaption><div class="pg-bot">Good for one breakfast in bed</div></figure></div><p class="sb-note">These are finished samples. Everything in the drawing and the words can be changed.</p><p class="sb-h">What you can change</p><ul class="sb-change"><li><strong>The drawing:</strong> the two characters are painted for you, made to look like you (hijab or hair, skin, clothes).</li><li><strong>The names:</strong> your names on the cover and on every page.</li><li><strong>The words:</strong> every sentence on the pages is yours. The text above is only an example.</li><li><strong>The cover:</strong> choose the occasion title and the colour.</li></ul></div></section><section class="file-group" aria-labelledby="sec10"><hgroup class="file-group-head"><p class="file-group-label">Book 7</p><h2 id="sec10" class="file-group-heading">World's Greatest Dad Coupon Book</h2></hgroup><div class="sb-book"><div class="sb-bkw"><div class="sb-bk sb-bk-art"><img loading="lazy" decoding="async" class="sb-bk-art-img" src="p-dc-cover.jpg" alt="World's Greatest Dad: illustrated cover"><div class="sb-ribbon"><span class="sb-ribbon-t">World's Greatest Dad</span><span class="sb-ribbon-s">Coupons just for you</span></div><span class="sb-bk-sign">Love, Mariam</span></div></div><p class="sb-big">A coupon book for Dad. Choose the version from a young child, or the version from a grown-up son or daughter.</p><p class="sb-h">Open the book: sample pages</p><div class="sb-spreads"><figure class="pg"><img loading="lazy" decoding="async" src="p-dc-car.jpg" alt="One car wash"><figcaption class="pg-top">One car wash</figcaption><div class="pg-bot">Good for one car wash</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="p-dc-tea.jpg" alt="Tea and a chat"><figcaption class="pg-top">Tea and a chat</figcaption><div class="pg-bot">Good for one tea and a chat</div></figure><figure class="pg"><img loading="lazy" decoding="async" src="p-dc-cook.jpg" alt="I will cook today"><figcaption class="pg-top">I will cook today</figcaption><div class="pg-bot">Good for one meal, made by me</div></figure></div><p class="sb-note">These are finished samples. Everything in the drawing and the words can be changed.</p><p class="sb-h">What you can change</p><ul class="sb-change"><li><strong>The drawing:</strong> the two characters are painted for you, made to look like you (hijab or hair, skin, clothes).</li><li><strong>The names:</strong> your names on the cover and on every page.</li><li><strong>The words:</strong> every sentence on the pages is yours. The text above is only an example.</li><li><strong>The cover:</strong> choose the occasion title and the colour.</li></ul></div></section></main>
+<div class="promo">Nothing is printed until you approve it &nbsp;|&nbsp; Delivery within 3 days</div>
+<header class="top"><div class="wrap"><a class="logo" href="#top">Soly<span>.</span></a>
+<nav class="menu"><a href="#shop">Books</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></div></header>
 
+<main id="top">
+<div class="hero wrap">
+<h1>Your love story,<br>painted as a book</h1>
+<p class="sub">Pick a book, tell us who it is for, add your own words, and see it before you order. We paint the two of you and print it on paper.</p>
+<a class="cta" href="#" data-order="">Create your book</a>
+<small>Standard book 350 EGP &middot; Hardcover 499 EGP</small>
+<div class="shelf" id="shelf"></div>
+</div>
 
+<div class="stats"><div class="wrap"><div><b>7</b><span>painted books</span></div><div><b>3 days</b><span>delivery</span></div><div><b>Proof</b><span>approved before print</span></div></div></div>
 
+<section id="how"><div class="wrap">
+<h2 class="h">Make their gift in minutes</h2>
+<p class="lead">Four easy steps, all on your phone.</p>
+<div class="steps">
+<div class="step"><em>1</em><h3>Choose a book</h3><p>Reasons, activities, quizzes, coupons, a dad book or a friends book.</p></div>
+<div class="step"><em>2</em><h3>Describe the two of you</h3><p>Hijab or hair, skin tone and clothes, so the painting looks like you.</p></div>
+<div class="step"><em>3</em><h3>Write your words</h3><p>Names, a title, and a few lines for the pages. They go on the painting.</p></div>
+<div class="step"><em>4</em><h3>Preview, then order</h3><p>Check your cover and pages, then send the order on Telegram.</p></div>
+</div></div></section>
+
+<section id="shop"><div class="wrap">
+<h2 class="h">Pick a book you love</h2>
+<p class="lead">Every book comes with its cover and painted pages. Tap one to look inside.</p>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="look"><div class="wrap"><div class="look">
+<h2 class="h">Look inside</h2>
+<p class="lead">The cover on top, the painted pages right below it.</p>
+<div class="chips" id="lchips"></div>
+<div id="lbody"></div>
+<p style="text-align:center;margin-top:18px"><a class="cta" href="#" id="lcta" data-order="">Personalise this book</a></p>
+</div></div></section>
+
+<section id="why"><div class="wrap">
+<h2 class="h">Why people give a Soly book</h2><p class="lead">&nbsp;</p>
+<div class="why">
+<div><h3>It looks like you</h3><p>The two characters are painted with your look, not a random cartoon.</p></div>
+<div><h3>It says your words</h3><p>Every title and every line on the pages is what you wrote.</p></div>
+<div><h3>You approve first</h3><p>You see the preview and the final proof. We print only after you say yes.</p></div>
+</div></div></section>
+
+<section id="pricing"><div class="wrap">
+<h2 class="h">Simple prices</h2><p class="lead">The same price for every book.</p>
+<div class="price"><div><b>350 EGP</b>Standard book</div><div><b>499 EGP</b>Hardcover book</div><div><b>50 EGP</b>Delivery</div></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2 class="h">Questions</h2><p class="lead">&nbsp;</p>
+<details><summary>When will I get my book?</summary><p>Delivery is within 3 days.</p></details>
+<details><summary>Do you print before I agree?</summary><p>No. Nothing is printed until you approve the final proof.</p></details>
+<details><summary>How do I order?</summary><p>Fill in the steps on this page and send the order on Telegram to @Soly_books. We reply there.</p></details>
+<details><summary>Can I add our photos?</summary><p>Yes. Send them in the same Telegram chat after your order.</p></details>
+<details><summary>What is the difference between standard and hardcover?</summary><p>Standard is 350 EGP. Hardcover is 499 EGP. Delivery is 50 EGP for both.</p></details>
+</div></section>
+</main>
+
+<footer>Orders and questions on Telegram: <a href="https://t.me/Soly_books"><b>@Soly_books</b></a><br>&copy; Soly</footer>
+
+<div class="wrap"><div class="coupon" id="coupon"></div></div>
+
+<div id="order" aria-hidden="true">
+<div class="ohead"><b id="otitle">Your book</b><button id="oclose">Close</button></div>
+<div class="prog" id="prog"></div>
+<div class="obody" id="obody"></div>
+</div>
+
+<script src="cv-friends.js"></script><script src="cv-dad.js"></script><script src="cv-reasons.js"></script><script src="cv-activity.js"></script><script src="cv-quiz.js"></script><script src="cv-coupons.js"></script><script src="cv-dadcoupons.js"></script>
+<script>
+var BOOKS=[
+{id:"friends",short:"Friends",grp:"friends",name:"Best Friends Forever",kind:"Our School Memories",sub:"Our school days",cover:COVERS.friends,desc:"A book of the days you shared at school: sitting next to each other, sharing lunch, fighting and making up, and always standing by each other.",pages:[["art-class.jpg","In class together","Side by side, three years"],["art-lunch.jpg","Lunch break","Half yours, half mine"],["art-uniform.jpg","Same uniform, same us","Everyone thought we were sisters"],["art-argue.jpg","Our big argument","Two days felt like two years"],["art-defend.jpg","We stood up for each other","Nobody can bother us now"]]},
+{id:"dad",short:"Dad",grp:"dad",name:"Best Dad In The World",kind:"A thank-you book for Dad",sub:"Thank you, Dad",cover:COVERS.dad,desc:"A short book that tells Dad what he means to you, with a few warm lines on every page.",pages:[["p-dad-fix.jpg","He fixes everything","You fixed everything"],["p-dad-bench.jpg","Our favourite place","Our place, always"],["p-dad-home.jpg","Thank you, Dad","Happy Father's Day"]]},
+{id:"reasons",short:"Reasons",grp:"couples",name:"10 / 50 / 100 Reasons I Love You",kind:"One reason on every page",sub:"Ten, fifty or a hundred",cover:COVERS.reasons,desc:"A book of reasons why you love someone. Short with 10 reasons, or bigger with 50 or 100.",pages:[["p-rs-laugh.jpg","Reason 1","You laugh at my silly jokes"],["p-rs-flower.jpg","Reason 2","You remember the small things"],["p-rs-home.jpg","Reason 3","Home is wherever you are"]]},
+{id:"activity",short:"Activity",grp:"couples",name:"The Big Activity Book For Couples",kind:"Games and plans to do together",sub:"Here is to you",cover:COVERS.activity,desc:"A fun book to fill in together, with date plans, lists and little games, all about the two of you.",pages:[["p-act-date.jpg","Plan our perfect date","Where will we go?"],["p-act-sea.jpg","Our bucket list","Things to do together"],["p-act-draw.jpg","Draw each other","Two minutes. No cheating."]]},
+{id:"quiz",short:"Quiz",grp:"couples",name:"The Quiz Book For Couples",kind:"How well do you know me?",sub:"All the reasons I love you",cover:COVERS.quiz,desc:"A quiz about the two of you. Each page asks a question, with answers to tick and a spot for a photo.",pages:[["p-quiz-meet.jpg","Where did we first meet?","At work, through friends, or family?"],["p-quiz-food.jpg","My favourite food is...","Koshary, pizza, or your cooking?"],["p-quiz-score.jpg","Your score","The winner picks the next date"]]},
+{id:"coupons",short:"Coupons",grp:"coupons",name:"Romantic Coupon Book",kind:"20 coupons to make you smile",sub:"You stole my heart",cover:COVERS.coupons,desc:"A book of 20 coupons. Your partner picks one when they want it, like a dinner, a movie night or a long hug.",pages:[["p-coup-dinner.jpg","Candlelight dinner","Good for one candlelight dinner"],["p-coup-movie.jpg","Movie night","Good for one movie night"],["p-coup-bed.jpg","Breakfast in bed","Good for one breakfast in bed"]]},
+{id:"dadcoupons",short:"Dad coupons",grp:"coupons",name:"World's Greatest Dad Coupon Book",kind:"Coupons just for you",sub:"Coupons just for you",cover:COVERS.dadcoupons,desc:"A coupon book for Dad, from a young child or from a grown-up son or daughter.",pages:[["p-dc-car.jpg","One car wash","Good for one car wash"],["p-dc-tea.jpg","Tea and a chat","Good for one tea and a chat"],["p-dc-cook.jpg","I will cook today","Good for one meal, made by me"]]}
+];
+var PRICE={standard:350,hard:499,ship:50};
+var COLORS=[["Rose","#e8456b","rgba(170,25,65,.93)"],["Plum","#7b3fc0","rgba(80,35,140,.93)"],["Teal","#10a39a","rgba(8,100,100,.93)"],["Gold","#e89a1c","rgba(160,90,10,.93)"],["Blue","#3b72e0","rgba(30,60,150,.93)"]];
+var SKIN=[["Light","#f6d9c3"],["Wheat","#e4b98f"],["Tan","#c68e5e"],["Brown","#8d5a36"],["Dark","#5a3825"]];
+var OCC=["Happy Anniversary","Happy Valentine's Day","Happy Birthday","Just Because","Thank You","Why I Love You","Our Love Knows No Distance","Happy Father's Day","Best Friends Forever","Custom title"];
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function book(b,o){o=o||{};var c=o.color||COLORS[0];
+ return '<div class="bkw"><div class="bk" style="--cvd:'+c[2]+'"><img loading="lazy" src="'+b.cover+'" alt="'+esc(b.name)+' cover"><span class="sg">'+(o.sign?esc(o.sign):'')+'</span><div class="rib"><b>'+esc(o.title||b.name)+'</b><i>'+esc(o.subtitle||b.sub)+'</i></div></div></div>'}
+function pagesHtml(b,words){return '<div class="pages">'+b.pages.map(function(p,i){var w=words&&words[i];return '<div class="pg"><img loading="lazy" src="'+p[0]+'" alt="'+esc(p[1])+'"><div class="t">'+esc(p[1])+'</div><div class="b">'+esc(w||p[2])+'</div></div>'}).join('')+'</div>'}
+/* home */
+$('#shelf').innerHTML=[BOOKS[2],BOOKS[1],BOOKS[5]].map(function(b){return book(b)}).join('');
+var GR=[["all","All"],["couples","Couples"],["friends","Friends"],["dad","Dad"],["coupons","Coupons"]];
+var grp="all";
+function drawGrid(){$('#chips').innerHTML=GR.map(function(g){return '<button class="chip'+(g[0]==grp?' on':'')+'" data-g="'+g[0]+'">'+g[1]+'</button>'}).join('');
+ $('#grid').innerHTML=BOOKS.filter(function(b){return grp=="all"||b.grp==grp||(grp=="dad"&&b.grp=="coupons"&&b.id=="dadcoupons")}).map(function(b){return '<div class="card">'+book(b).replace('class="bkw"','style="display:contents"')+'<h3>'+esc(b.name)+'</h3><div class="pr">From '+PRICE.standard+' EGP</div><a class="cta" href="#" data-order="'+b.id+'">Personalise &amp; order</a><a href="#look" data-look="'+b.id+'" style="display:block;font-size:13px;margin-top:8px;color:var(--plum);font-weight:700">Look inside</a></div>'}).join('')}
+drawGrid();
+$('#chips').onclick=function(e){var g=e.target.getAttribute('data-g');if(g){grp=g;drawGrid()}};
+var cur="reasons";
+function drawLook(){$('#lchips').innerHTML=BOOKS.map(function(b){return '<button class="chip'+(b.id==cur?' on':'')+'" data-b="'+b.id+'">'+esc(b.short)+'</button>'}).join('');
+ var b=BOOKS.filter(function(x){return x.id==cur})[0];
+ $('#lbody').innerHTML='<div class="bigbk">'+book(b)+'</div><p style="text-align:center;max-width:560px;margin:14px auto 0"><b>'+esc(b.name)+'</b><br>'+esc(b.desc)+'</p>'+pagesHtml(b);
+ $('#lcta').setAttribute('data-order',b.id)}
+drawLook();
+$('#lchips').onclick=function(e){var g=e.target.getAttribute('data-b');if(g){cur=g;drawLook()}};
+document.addEventListener('click',function(e){var a=e.target.closest('[data-look]');if(a){cur=a.getAttribute('data-look');drawLook()}
+ var o=e.target.closest('[data-order]');if(o){e.preventDefault();openOrder(o.getAttribute('data-order')||null)}});
+var cb=BOOKS[5];
+$('#coupon').innerHTML='<div class="bkw" style="width:100px;flex:none">'+book(cb).replace(/class="bkw"/,'')+'</div><div><h3>Coupon book</h3><p>20 coupons to give and tear out: a dinner, a movie night, a long hug.</p><a class="cta" href="#" data-order="coupons">Order the coupon book</a></div>';
+/* order wizard */
+var S,step;
+function newState(id){S={book:id||"reasons",fmt:"standard",me:"",you:"",meLook:"",meSkin:1,youLook:"",youSkin:1,occ:OCC[0],title:"",sub:"",sign:"",w:["","",""],color:0,notes:"",cn:"",cp:"",city:"",addr:""}}
+function B(){return BOOKS.filter(function(b){return b.id==S.book})[0]}
+function openOrder(id){newState(id);step=id?1:0;$('#order').classList.add('open');$('#order').scrollTop=0;document.body.style.overflow='hidden';render()}
+$('#oclose').onclick=function(){$('#order').classList.remove('open');document.body.style.overflow=''};
+var STEPS=["Book","You two","Words","Preview","Order"];
+function save(){var m=$('#obody');var g=function(i){var e=m.querySelector('#'+i);return e?e.value:null};
+ ['me','you','meLook','youLook','title','sub','sign','notes','cn','cp','city','addr'].forEach(function(k){var v=g('f_'+k);if(v!==null)S[k]=v});
+ var o=g('f_occ');if(o!==null)S.occ=o;[0,1,2].forEach(function(i){var v=g('f_w'+i);if(v!==null)S.w[i]=v})}
+function opts(list,key,cur,fn){return list.map(function(x,i){return '<button class="opt'+(cur==i?' on':'')+'" data-k="'+key+'" data-v="'+i+'">'+fn(x)+'</button>'}).join('')}
+function render(){var m=$('#obody');var b=B();
+ $('#prog').innerHTML=STEPS.map(function(s,i){return '<i class="'+(i<=step?'on':'')+'"></i>'}).join('');
+ $('#otitle').textContent=(step+1)+'/5  '+STEPS[step];
+ var h='';
+ if(step==0){h='<h2>Choose your book</h2><p>Tap a book, then pick the paper.</p><div class="bkpick" style="margin-top:12px">'+BOOKS.map(function(x){return '<button class="opt'+(x.id==S.book?' on':'')+'" data-k="book" data-v="'+x.id+'"><img src="'+x.cover+'" alt="">'+esc(x.name.replace(/^The /,''))+'</button>'}).join('')+'</div><label>Paper</label><div class="opts"><button class="opt'+(S.fmt=='standard'?' on':'')+'" data-k="fmt" data-v="standard">Standard<small>350 EGP</small></button><button class="opt'+(S.fmt=='hard'?' on':'')+'" data-k="fmt" data-v="hard">Hardcover<small>499 EGP</small></button></div><div class="note">'+esc(b.name)+': '+esc(b.desc)+'</div>'}
+ if(step==1){h='<h2>The two of you</h2><p>We paint the characters to look like you. Tell us how.</p><label>Your name</label><input id="f_me" value="'+esc(S.me)+'" autocomplete="off"><label>Their name</label><input id="f_you" value="'+esc(S.you)+'" autocomplete="off"><label>Your look (hijab colour, hair, clothes)</label><textarea id="f_meLook" placeholder="e.g. green hijab, long dress">'+esc(S.meLook)+'</textarea><label>Your skin tone</label><div class="sw">'+SKIN.map(function(s,i){return '<button class="'+(S.meSkin==i?'on':'')+'" style="background:'+s[1]+'" data-k="meSkin" data-v="'+i+'" aria-label="'+s[0]+'"></button>'}).join('')+'</div><label>Their look (hair, beard, clothes)</label><textarea id="f_youLook" placeholder="e.g. short dark hair, beard, white shirt">'+esc(S.youLook)+'</textarea><label>Their skin tone</label><div class="sw">'+SKIN.map(function(s,i){return '<button class="'+(S.youSkin==i?'on':'')+'" style="background:'+s[1]+'" data-k="youSkin" data-v="'+i+'" aria-label="'+s[0]+'"></button>'}).join('')+'</div><div class="note">You can send real photos on Telegram after the order. The painter uses them to match you.</div>'}
+ if(step==2){h='<h2>Your words</h2><p>These go on the cover and on the painted pages.</p><label>Cover title</label><select id="f_occ">'+OCC.map(function(o){return '<option'+(o==S.occ?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>'+(S.occ=="Custom title"?'<input id="f_title" placeholder="Your own title" value="'+esc(S.title)+'" style="margin-top:8px">':'')+'<label>Line under the title</label><input id="f_sub" placeholder="'+esc(b.sub)+'" value="'+esc(S.sub)+'"><label>Signature on the cover</label><input id="f_sign" placeholder="Love, '+esc(S.me||'your name')+'" value="'+esc(S.sign)+'"><label>Cover colour</label><div class="sw">'+COLORS.map(function(c,i){return '<button class="'+(S.color==i?'on':'')+'" style="background:'+c[1]+'" data-k="color" data-v="'+i+'" aria-label="'+c[0]+'"></button>'}).join('')+'</div>'+[0,1,2].map(function(i){return '<label>Line for page '+(i+1)+' (shown under the painting)</label><input id="f_w'+i+'" maxlength="60" placeholder="'+esc(b.pages[i]?b.pages[i][2]:'')+'" value="'+esc(S.w[i])+'">'}).join('')+'<label>Anything else for the book</label><textarea id="f_notes" placeholder="Inside jokes, dates, more pages...">'+esc(S.notes)+'</textarea>'}
+ if(step==3){var c=COLORS[S.color];var t=S.occ=="Custom title"?(S.title||b.name):S.occ;h='<h2>Your preview</h2><p>This is how your cover and pages will look. The final proof comes to you before printing.</p><div class="bigbk" style="margin-top:14px">'+book(b,{title:t,subtitle:S.sub||b.sub,sign:S.sign||(S.me?'Love, '+S.me:''),color:c})+'</div>'+pagesHtml(b,S.w)+'<div class="note">Nothing is printed until you approve the final proof.</div>'}
+ if(step==4){var base=PRICE[S.fmt],tot=base+PRICE.ship;h='<h2>Send your order</h2><p>Add your delivery details. The order goes to us on Telegram.</p><div class="sum"><div><span>'+esc(b.name)+' ('+(S.fmt=='hard'?'hardcover':'standard')+')</span><b>'+base+' EGP</b></div><div><span>Delivery</span><b>'+PRICE.ship+' EGP</b></div><div class="tot"><span>Total</span><span>'+tot+' EGP</span></div></div><label>Your name</label><input id="f_cn" value="'+esc(S.cn)+'"><label>Phone number</label><input id="f_cp" type="tel" value="'+esc(S.cp)+'"><label>City</label><input id="f_city" value="'+esc(S.city)+'"><label>Address</label><textarea id="f_addr">'+esc(S.addr)+'</textarea><div class="err" id="err">Please fill in your name, phone, city and address.</div><div class="note">Delivery within 3 days. Nothing is printed until you approve the final proof.</div><div class="nav2"><button class="nx" id="send">Send order on Telegram</button></div><div class="nav2"><button class="bk2" id="copy">Copy order text</button></div><div class="done" id="done">Telegram should open with your order ready. Press Send there. If it did not open, tap "Copy order text" and paste it to @Soly_books.</div>'}
+ if(step<4)h+='<div class="nav2">'+(step>0?'<button class="bk2" id="back">Back</button>':'')+'<button class="nx" id="next">'+(step==3?'Looks good, order':'Next')+'</button></div>';
+ else h+='<div class="nav2"><button class="bk2" id="back">Back</button></div>';
+ m.innerHTML=h;
+ var nx=$('#next',m);if(nx)nx.onclick=function(){save();step++;$('#order').scrollTop=0;render()};
+ var bk=$('#back',m);if(bk)bk.onclick=function(){save();step--;$('#order').scrollTop=0;render()};
+ var f=$('#f_occ',m);if(f)f.onchange=function(){save();render()};
+ if(step==4){$('#send',m).onclick=function(){save();if(!(S.cn&&S.cp&&S.city&&S.addr)){$('#err').style.display='block';return}window.open('https://t.me/Soly_books?text='+encodeURIComponent(orderText()),'_blank');$('#done').style.display='block'};
+  $('#copy',m).onclick=function(){save();var t=orderText();if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('#copy').textContent='Copied'});else{prompt('Copy this order',t)}}}}
+document.addEventListener('click',function(e){var k=e.target.closest('[data-k]');if(!k||!$('#order').classList.contains('open'))return;save();var key=k.getAttribute('data-k'),v=k.getAttribute('data-v');S[key]=(key=='book'||key=='fmt')?v:+v;render()});
+function orderText(){var b=B(),c=COLORS[S.color],t=S.occ=="Custom title"?S.title:S.occ,tot=PRICE[S.fmt]+PRICE.ship;
+ return ['Soly order','Book: '+b.name,'Paper: '+(S.fmt=='hard'?'Hardcover '+PRICE.hard:'Standard '+PRICE.standard)+' EGP','','From: '+S.me,'To: '+S.you,'My look: '+S.meLook+' (skin: '+SKIN[S.meSkin][0]+')','Their look: '+S.youLook+' (skin: '+SKIN[S.youSkin][0]+')','','Cover title: '+t,'Line under title: '+(S.sub||b.sub),'Signature: '+(S.sign||(S.me?'Love, '+S.me:'')),'Cover colour: '+c[0],'Page lines: '+S.w.map(function(w,i){return (i+1)+') '+(w||'(painter writes)')}).join('  '),'Notes: '+S.notes,'','Delivery: '+PRICE.ship+' EGP. Total: '+tot+' EGP','Name: '+S.cn,'Phone: '+S.cp,'City: '+S.city,'Address: '+S.addr,'','Please send me the final proof. Do not print before I approve.'].join('\n')}
+</script>
 </body>
 </html>
